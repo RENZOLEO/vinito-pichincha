@@ -73,6 +73,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'El email ingresado no es válido' }, { status: 400 })
     }
  
+    if (['2026-12-09'].includes(String(date))) {
+      return NextResponse.json({ error: 'El local permanece cerrado ese día. Por favor elegí otra fecha.' }, { status: 400 })
+    }
+
     // Verificar si el cliente está en lista negra
     const existingCustomer = await prisma.customer.findUnique({
       where: { phone: telefono },
