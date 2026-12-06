@@ -275,7 +275,7 @@ export default function ReservasClient() {
                   const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
                   const dt = new Date(calYear, calMonth, day)
                   const isPast = dt < minDate
-                  const isTuesday = ((dt.getDay() === 2 || dt.getDay() === 1) && !['2026-07-20', '2026-12-07'].includes(dateStr)) || ['2026-12-09'].includes(dateStr)
+                  const isTuesday = ((dt.getDay() === 2 || dt.getDay() === 1) && !['2026-07-20', '2026-12-07', '2026-12-08'].includes(dateStr)) || ['2026-12-09'].includes(dateStr)
                   const isDisabled = isPast || isTuesday
                   const isSelected = dateStr === selectedDate
                   const isToday = dt.toDateString() === new Date().toDateString()
