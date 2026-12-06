@@ -34,7 +34,7 @@ export default function ReservasClient() {
     if (now.getHours() < 20) return
     let daysAhead = 1
     const _ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-    while (new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead).getDay() === 2 || new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead).getDay() === 1 || ['2026-12-09'].includes(_ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead)))) {
+    while (new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead).getDay() === 2 || new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead).getDay() === 1 || ['2026-12-09', '2026-12-24', '2026-12-31'].includes(_ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead)))) {
       daysAhead++
     }
     const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysAhead)
@@ -275,7 +275,7 @@ export default function ReservasClient() {
                   const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
                   const dt = new Date(calYear, calMonth, day)
                   const isPast = dt < minDate
-                  const isTuesday = ((dt.getDay() === 2 || dt.getDay() === 1) && !['2026-07-20', '2026-12-07', '2026-12-08'].includes(dateStr)) || ['2026-12-09'].includes(dateStr)
+                  const isTuesday = ((dt.getDay() === 2 || dt.getDay() === 1) && !['2026-07-20', '2026-12-07', '2026-12-08'].includes(dateStr)) || ['2026-12-09', '2026-12-24', '2026-12-31'].includes(dateStr)
                   const isDisabled = isPast || isTuesday
                   const isSelected = dateStr === selectedDate
                   const isToday = dt.toDateString() === new Date().toDateString()
