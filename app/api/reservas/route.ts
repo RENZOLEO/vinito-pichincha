@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'El email ingresado no es válido' }, { status: 400 })
     }
  
-    if (['2026-12-09', '2026-12-24', '2026-12-31'].includes(String(date))) {
+    if (['2026-12-24', '2026-12-31'].includes(String(date))) {
       return NextResponse.json({ error: 'El local permanece cerrado ese día. Por favor elegí otra fecha.' }, { status: 400 })
     }
 
