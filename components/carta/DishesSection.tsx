@@ -86,7 +86,7 @@ export function DishesSection() {
 
       <div className="px-4 pt-2 pb-1">
         <p className="text-[11px] text-vinito-black/70 leading-snug">
-          <span className="font-bold text-vinito-black">Servicio de mesa $4.000</span>
+          <span className="font-bold text-vinito-black">Servicio de mesa $5.000</span>
           <span className="text-vinito-black/60"> — incluye agua con/sin gas libre.</span>
         </p>
       </div>
